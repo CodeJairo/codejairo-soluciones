@@ -32,7 +32,7 @@ const es: Content = {
     ecommerce: {
       name: "Ecommerce con pasarela colombiana",
       who: "Marcas que hoy venden solo por Instagram o WhatsApp.",
-      feats: ["Catálogo con variantes y filtros", "Pagos con Wompi, ePayco o Mercado Pago", "Panel de pedidos, inventario y cupones"],
+      feats: ["Catálogo con variantes y filtros", "Pagos en línea con Wompi", "Panel de pedidos e inventario"],
     },
     agenda: {
       name: "Agendamiento de citas",
@@ -84,7 +84,7 @@ const en: Content = {
     ecommerce: {
       name: "Online store with Colombian payments",
       who: "Brands that only sell through Instagram or WhatsApp today.",
-      feats: ["Catalog with variants and filters", "Payments with Wompi, ePayco or Mercado Pago", "Orders, inventory and coupons dashboard"],
+      feats: ["Catalog with variants and filters", "Online payments with Wompi", "Orders and inventory dashboard"],
     },
     agenda: {
       name: "Appointment booking",

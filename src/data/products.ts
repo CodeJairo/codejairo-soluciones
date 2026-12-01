@@ -18,7 +18,7 @@ export interface Product {
 
 export const products: Product[] = [
   { id: "menu-qr", status: "soon", demoUrl: null, stack: ["Astro", "React", "Supabase"] },
-  { id: "ecommerce", status: "soon", demoUrl: null, stack: ["Next.js", "Prisma", "PostgreSQL"] },
+  { id: "ecommerce", status: "available", demoUrl: "https://tienda.codejairo.me", stack: ["Angular", "NestJS", "PostgreSQL"] },
   { id: "agenda", status: "soon", demoUrl: null, stack: ["React", "Supabase", "FullCalendar"] },
   { id: "crm", status: "soon", demoUrl: null, stack: ["Next.js", "shadcn/ui", "Drizzle"] },
   { id: "b2b", status: "soon", demoUrl: null, stack: ["React", "NestJS", "PostgreSQL"] },
