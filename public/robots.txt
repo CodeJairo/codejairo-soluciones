@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://soluciones.codejairo.me/sitemap-index.xml

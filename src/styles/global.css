@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+/* Tokens del mockup "Página Soluciones". Tema único oscuro. */
+@theme {
+  --color-bg: #0b0d10;
+  --color-surface: #13161b;
+  --color-line: #232830;
+  --color-line-soft: #1f242b;
+  --color-line-chip: #2c323a;
+  --color-line-strong: #3a414b;
+  --color-fg: #f2f4f7;
+  --color-soft: #d3d8de;
+  --color-soft-2: #b7bec7;
+  --color-muted: #9aa3ae;
+  --color-faint: #6f7883;
+  --color-accent: #c6f432;
+  --color-accent-hover: #e3ff8a;
+  --color-badge-on: #1e2a0b;
+  --color-badge-off: #1c2027;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-card: 20px;
+  --radius-banner: 28px;
+
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+  }
+  ::selection {
+    @apply bg-accent text-bg;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* Botones: sin padding horizontal para que cada uso lo fije (px-*). */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center rounded-full text-center font-semibold no-underline transition-colors;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-bg hover:bg-accent-hover;
+}
+@utility btn-ghost {
+  @apply btn border border-line-strong font-medium text-fg hover:border-muted hover:bg-surface;
+}
+@utility btn-dark {
+  @apply btn bg-bg text-fg hover:bg-surface;
+}
+@utility container-page {
+  @apply mx-auto w-full max-w-[1200px] px-4 sm:px-8;
+}
+@utility eyebrow {
+  @apply font-mono text-[13px] tracking-[0.08em] uppercase;
+}

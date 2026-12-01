@@ -1,0 +1,81 @@
+---
+import { prices } from "../config";
+import type { Product } from "../data/products";
+import { content } from "../i18n/content";
+import { contactLink, getLangFromUrl, useTranslations } from "../i18n/utils";
+
+interface Props {
+  product: Product;
+  num: string;
+}
+
+const { product, num } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const copy = content[lang].products[product.id];
+const available = product.status === "available";
+const price = prices.products[product.id];
+const contact = contactLink(lang, t(available ? "msg.quote" : "msg.notify", { product: copy.name }));
+const isWa = contact.channel === "whatsapp";
+const titleId = `product-${product.id}`;
+---
+
+<article
+  aria-labelledby={titleId}
+  class="flex flex-col gap-[18px] rounded-card border border-line bg-surface p-6 sm:p-7"
+>
+  <div class="flex items-center justify-between">
+    <span class="font-mono text-[13px] text-faint">{num}</span>
+    <span
+      class:list={[
+        "rounded-full px-3 py-1.5 text-xs font-semibold",
+        available ? "bg-badge-on text-accent" : "bg-badge-off text-muted",
+      ]}
+    >
+      {t(available ? "status.available" : "status.soon")}
+    </span>
+  </div>
+
+  <h3 id={titleId} class="font-display text-[26px] leading-[1.15] font-bold text-balance">{copy.name}</h3>
+  <p class="text-[15px] leading-normal text-muted">
+    <span class="sr-only">{t("solutions.forWhom")}: </span>{copy.who}
+  </p>
+
+  <ul class="list-disc pl-[18px] text-[15px] leading-[1.7] text-soft marker:text-faint">
+    {copy.feats.map((f) => <li>{f}</li>)}
+  </ul>
+
+  <ul aria-label={t("solutions.stack")} class="flex flex-wrap gap-1.5">
+    {
+      product.stack.map((s) => (
+        <li class="rounded-md border border-line-chip px-2 py-1 font-mono text-xs text-soft-2">{s}</li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-[18px]">
+    <div class="flex flex-col">
+      <span class="text-xs text-faint">{t("price.from")}</span>
+      <strong class="font-display text-xl">{price ?? t("price.quote")}</strong>
+    </div>
+    <div class="flex gap-2">
+      {
+        product.demoUrl && (
+          <a href={product.demoUrl} class="btn-ghost px-4 text-sm" target="_blank" rel="noopener">
+            {t("card.demo")}
+            <span class="sr-only">: {copy.name}</span>
+          </a>
+        )
+      }
+      <a
+        href={contact.href}
+        class="btn-primary px-4 text-sm"
+        target={isWa ? "_blank" : undefined}
+        rel={isWa ? "noopener" : undefined}
+      >
+        {t(available ? "card.quote" : "card.notify")}
+        <span class="sr-only">: {copy.name}</span>
+      </a>
+    </div>
+  </div>
+</article>

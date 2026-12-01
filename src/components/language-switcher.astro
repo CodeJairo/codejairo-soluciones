@@ -1,0 +1,28 @@
+---
+import { languages } from "../i18n/ui";
+import { getLangFromUrl, langs, localizePath, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<nav aria-label={t("lang.label")} class="flex items-center rounded-full border border-line p-1 font-mono text-xs">
+  {
+    langs.map((l) => (
+      <a
+        href={localizePath(Astro.url.pathname, l)}
+        hreflang={l}
+        lang={l}
+        aria-current={l === lang ? "true" : undefined}
+        title={languages[l]}
+        class:list={[
+          "inline-flex min-h-9 min-w-9 items-center justify-center rounded-full px-2 uppercase no-underline transition-colors",
+          l === lang ? "bg-surface text-fg" : "text-muted hover:text-fg",
+        ]}
+      >
+        <span class="sr-only">{languages[l]}</span>
+        <span aria-hidden="true">{l}</span>
+      </a>
+    ))
+  }
+</nav>

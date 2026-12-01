@@ -1,0 +1,83 @@
+---
+import "../styles/global.css";
+import { site } from "../config";
+import { products } from "../data/products";
+import { content } from "../i18n/content";
+import { defaultLang, ogLocales } from "../i18n/ui";
+import { getLangFromUrl, langs, localizePath, stripLang, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const title = t("meta.title");
+const description = t("meta.description");
+
+const base = stripLang(Astro.url.pathname);
+const canonical = new URL(localizePath(base, lang), site.url).href;
+const alternates = langs.map((l) => ({ lang: l, href: new URL(localizePath(base, l), site.url).href }));
+const xDefault = new URL(localizePath(base, defaultLang), site.url).href;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${site.portfolioUrl}/#person`,
+      name: "Jairo Esteban Herrera Rentería",
+      alternateName: "codejairo",
+      url: `${site.portfolioUrl}/`,
+      sameAs: [site.github, site.linkedin],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${site.url}/#service`,
+      name: "codejairo · Soluciones",
+      url: canonical,
+      description,
+      inLanguage: lang,
+      areaServed: { "@type": "Country", name: "Colombia" },
+      address: { "@type": "PostalAddress", addressLocality: "Medellín", addressCountry: "CO" },
+      founder: { "@id": `${site.portfolioUrl}/#person` },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: t("solutions.title"),
+        itemListElement: products.map((p) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: content[lang].products[p.id].name },
+        })),
+      },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0B0D10" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="codejairo" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocales[lang]} />
+    {langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ogLocales[l]} />)}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="min-h-screen">
+    <slot />
+  </body>
+</html>

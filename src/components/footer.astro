@@ -1,0 +1,30 @@
+---
+import { site } from "../config";
+import { getLangFromUrl, portfolioUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const links = [
+  { href: portfolioUrl(lang), label: t("footer.portfolio") },
+  { href: site.github, label: "GitHub" },
+  { href: site.linkedin, label: "LinkedIn" },
+];
+---
+
+<footer class="container-page">
+  <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line-soft py-8 text-sm text-faint">
+    <span>codejairo.me · {t("footer.place")}</span>
+    <ul class="flex flex-wrap gap-5">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} class="text-muted no-underline transition-colors hover:text-fg">
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <span>{t("footer.tagline")}</span>
+  </div>
+</footer>

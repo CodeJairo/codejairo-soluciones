@@ -1,0 +1,32 @@
+---
+import LanguageSwitcher from "./language-switcher.astro";
+import { getLangFromUrl, contactLink, localizePath, portfolioUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const contact = contactLink(lang, t("msg.general"));
+const isWa = contact.channel === "whatsapp";
+---
+
+<header class="container-page flex items-center justify-between gap-4 py-6">
+  <a
+    href={localizePath("/", lang)}
+    aria-label={t("nav.home")}
+    class="font-display text-[22px] font-bold text-fg no-underline"
+  >
+    code<span class="text-accent">jairo</span>
+  </a>
+
+  <div class="flex items-center gap-3 sm:gap-7">
+    <nav aria-label={t("nav.label")} class="hidden items-center gap-7 text-[15px] md:flex">
+      <a href={portfolioUrl(lang)} class="text-muted no-underline transition-colors hover:text-fg">{t("nav.projects")}</a>
+      <a href="#soluciones" class="text-muted no-underline transition-colors hover:text-fg">{t("nav.solutions")}</a>
+      <a href="#planes" class="text-muted no-underline transition-colors hover:text-fg">{t("nav.plans")}</a>
+    </nav>
+    <LanguageSwitcher />
+    <a href={contact.href} class="btn-primary px-5 text-[15px]" target={isWa ? "_blank" : undefined} rel={isWa ? "noopener" : undefined}>
+      <span class="hidden sm:inline">{t(isWa ? "nav.whatsapp" : "nav.email")}</span>
+      <span class="sm:hidden">{t(isWa ? "nav.whatsappShort" : "nav.emailShort")}</span>
+    </a>
+  </div>
+</header>

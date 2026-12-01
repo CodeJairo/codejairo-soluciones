@@ -1,0 +1,136 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/header.astro";
+import Footer from "../components/footer.astro";
+import ProductCard from "../components/product-card.astro";
+import { prices } from "../config";
+import { products } from "../data/products";
+import { content } from "../i18n/content";
+import { contactLink, getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const c = content[lang];
+const contact = contactLink(lang, t("msg.general"));
+const isWa = contact.channel === "whatsapp";
+const external = isWa ? { target: "_blank", rel: "noopener" } : {};
+
+const promises = [1, 2, 3].map((n) => ({
+  title: t(`hero.promise${n}.title` as "hero.promise1.title"),
+  text: t(`hero.promise${n}.text` as "hero.promise1.text"),
+}));
+
+const plans = [
+  { ...c.plans.base, price: prices.plans.base, featured: false },
+  { ...c.plans.custom, price: prices.plans.custom, featured: true },
+  { ...c.plans.bespoke, price: null, featured: false },
+];
+---
+
+<Layout>
+  <Header />
+
+  <main>
+    <!-- Hero -->
+    <section class="container-page flex flex-col gap-7 pt-16 pb-16 sm:pt-24">
+      <p class="eyebrow inline-flex items-center gap-2.5 text-muted">
+        <span class="size-2 animate-pulse-dot rounded-full bg-accent" aria-hidden="true"></span>
+        {t("hero.eyebrow")}
+      </p>
+      <h1
+        class="max-w-[980px] font-display text-[clamp(44px,8vw,104px)] leading-[0.95] font-bold tracking-[-0.03em] text-balance"
+      >
+        {t("hero.title1")}<br />
+        <span class="text-accent">{t("hero.title2")}</span>
+      </h1>
+      <p class="max-w-[640px] text-lg leading-[1.55] text-soft-2 sm:text-xl">{t("hero.lead")}</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#soluciones" class="btn-primary px-7 py-4 text-base">{t("hero.ctaPrimary")}</a>
+        <a href={contact.href} class="btn-ghost px-7 py-4 text-base" {...external}>
+          {t(isWa ? "hero.ctaWhatsapp" : "hero.ctaEmail")}
+        </a>
+      </div>
+      <ul class="mt-6 flex flex-wrap gap-8 border-t border-line-soft pt-8">
+        {
+          promises.map((p) => (
+            <li class="flex flex-[1_1_220px] flex-col gap-1">
+              <strong class="font-display text-lg">{p.title}</strong>
+              <span class="text-[15px] text-muted">{p.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Soluciones -->
+    <section id="soluciones" aria-labelledby="soluciones-title" class="container-page flex flex-col gap-10 py-16">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="soluciones-title" class="font-display text-4xl leading-none font-bold tracking-[-0.02em] sm:text-5xl">
+          {t("solutions.title")}
+        </h2>
+        <p class="max-w-[420px] text-base text-muted">{t("solutions.lead")}</p>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {products.map((p, i) => <ProductCard product={p} num={String(i + 1).padStart(2, "0")} />)}
+      </div>
+    </section>
+
+    <!-- Planes -->
+    <section id="planes" aria-labelledby="planes-title" class="container-page flex flex-col gap-10 py-16">
+      <h2 id="planes-title" class="font-display text-4xl leading-none font-bold tracking-[-0.02em] sm:text-5xl">
+        {t("plans.title")}
+      </h2>
+      <div class="grid gap-5 lg:grid-cols-3">
+        {
+          plans.map((plan, i) => (
+            <div
+              class:list={[
+                "flex flex-col gap-4 rounded-card p-7 sm:p-8",
+                plan.featured ? "border-2 border-accent bg-surface" : "border border-line",
+              ]}
+            >
+              <span class:list={["eyebrow", plan.featured ? "text-accent" : "text-faint"]}>
+                {t("plans.level")} {i + 1}
+                {plan.featured && <> · {t("plans.popular")}</>}
+              </span>
+              <h3 class="font-display text-[30px] font-bold">{plan.name}</h3>
+              <p class="text-[15px] leading-relaxed text-soft">{plan.includes}</p>
+              <p class="text-sm text-faint">{plan.excludes}</p>
+              <strong class="mt-auto font-display text-[22px]">{plan.price ?? t("price.quote")}</strong>
+            </div>
+          ))
+        }
+      </div>
+      <div
+        class="flex flex-wrap items-center justify-between gap-6 rounded-card border border-line bg-surface px-7 py-7 sm:px-8"
+      >
+        <div class="flex flex-[1_1_420px] flex-col gap-1.5">
+          <h3 class="font-display text-[22px] font-bold">{t("plans.monthly.title")}</h3>
+          <p class="text-[15px] leading-normal text-muted">{t("plans.monthly.text")}</p>
+        </div>
+        <strong class="font-display text-[22px]">
+          {prices.monthly ? `${prices.monthly} ${t("price.perMonth")}` : t("price.quote")}
+        </strong>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container-page pt-16 pb-24">
+      <div
+        class="flex flex-wrap items-center justify-between gap-8 rounded-banner bg-accent px-6 py-12 text-bg sm:px-12 sm:py-14"
+      >
+        <div class="flex flex-[1_1_420px] flex-col gap-3">
+          <h2 class="font-display text-[32px] leading-[1.05] font-bold tracking-[-0.02em] sm:text-[44px]">
+            {t("cta.title")}
+          </h2>
+          <p class="text-lg leading-normal">{t("cta.text")}</p>
+        </div>
+        <a href={contact.href} class="btn-dark px-8 py-[18px] text-base" {...external}>
+          {t(isWa ? "cta.whatsapp" : "cta.email")}
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
