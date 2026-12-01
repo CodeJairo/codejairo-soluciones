@@ -25,7 +25,6 @@ const es = {
     "Software listo para tu negocio: menú QR, tienda en línea, agendamiento de citas, CRM, catálogo B2B e inventario. Recibes el código fuente, alojado a tu nombre y sin mensualidades obligatorias.",
 
   "nav.label": "Principal",
-  "nav.home": "Inicio de Soluciones",
   "nav.projects": "Proyectos",
   "nav.solutions": "Soluciones",
   "nav.plans": "Planes",
@@ -51,7 +50,7 @@ const es = {
   "hero.promise3.text": "Wompi, ePayco o Mercado Pago integrados.",
 
   "solutions.title": "Soluciones",
-  "solutions.lead": "Prueba la demo, elige el paquete y en días tienes tu versión con tu marca.",
+  "solutions.lead": "Cuéntame cómo funciona tu negocio y te digo cuál encaja. Las demos se irán publicando aquí.",
   "solutions.forWhom": "Ideal para",
   "solutions.stack": "Tecnologías",
   "status.available": "Disponible",
@@ -65,7 +64,7 @@ const es = {
 
   "plans.title": "Elige cuánto adaptarlo",
   "plans.level": "Nivel",
-  "plans.popular": "El más pedido",
+  "plans.popular": "Recomendado",
   "plans.monthly.title": "Plan mensual opcional",
   "plans.monthly.text":
     "Hosting, copias de seguridad, actualizaciones de seguridad y horas fijas de cambios cada mes.",
@@ -74,6 +73,18 @@ const es = {
   "cta.text": "Cuéntame qué haces a mano hoy y te digo qué se puede automatizar.",
   "cta.whatsapp": "Hablemos por WhatsApp",
   "cta.email": "Hablemos por correo",
+
+  "about.label": "Quién está detrás",
+  "about.title": "Hola, soy Jairo Herrera",
+  "about.text":
+    "Ingeniero de software full-stack en Medellín. He construido sistemas reales para empresas: un e-commerce B2B, un sistema de contratación pública y una herramienta de seguridad para APIs. Esa experiencia es la base de estas soluciones.",
+  "about.photoAlt": "Retrato de Jairo Herrera",
+  "about.casesLabel": "Casos de estudio",
+  "about.case.higinex": "Higinex · e-commerce B2B",
+  "about.case.esp": "ESP Contrata · contratación pública",
+  "about.case.guardrail": "Guardrail API · seguridad de APIs",
+  "about.portfolio": "Ver portafolio completo",
+  "about.externalSite": "(abre el portafolio)",
 
   "footer.place": "Medellín, Colombia",
   "footer.tagline": "Ingeniería de software a la medida",
@@ -93,7 +104,6 @@ const en: Record<UIKey, string> = {
     "Ready-made software for your business: QR menu, online store, appointment booking, CRM, B2B catalog and inventory. You get the source code, hosted under your name, with no mandatory monthly fees.",
 
   "nav.label": "Main",
-  "nav.home": "Solutions home",
   "nav.projects": "Projects",
   "nav.solutions": "Solutions",
   "nav.plans": "Plans",
@@ -119,7 +129,7 @@ const en: Record<UIKey, string> = {
   "hero.promise3.text": "Wompi, ePayco or Mercado Pago built in.",
 
   "solutions.title": "Solutions",
-  "solutions.lead": "Try the demo, pick a package and get your branded version in days.",
+  "solutions.lead": "Tell me how your business works and I'll tell you which one fits. Demos will be published here.",
   "solutions.forWhom": "Ideal for",
   "solutions.stack": "Technologies",
   "status.available": "Available",
@@ -133,7 +143,7 @@ const en: Record<UIKey, string> = {
 
   "plans.title": "Choose how much to adapt it",
   "plans.level": "Level",
-  "plans.popular": "Most requested",
+  "plans.popular": "Recommended",
   "plans.monthly.title": "Optional monthly plan",
   "plans.monthly.text": "Hosting, backups, security updates and a fixed number of change hours every month.",
 
@@ -141,6 +151,18 @@ const en: Record<UIKey, string> = {
   "cta.text": "Tell me what you still do by hand and I'll tell you what can be automated.",
   "cta.whatsapp": "Let's talk on WhatsApp",
   "cta.email": "Let's talk by email",
+
+  "about.label": "Who's behind this",
+  "about.title": "Hi, I'm Jairo Herrera",
+  "about.text":
+    "Full-stack software engineer based in Medellín. I've built real systems for companies: a B2B e-commerce platform, a public procurement system and an API security tool. That experience is the foundation of these solutions.",
+  "about.photoAlt": "Portrait of Jairo Herrera",
+  "about.casesLabel": "Case studies",
+  "about.case.higinex": "Higinex · B2B e-commerce",
+  "about.case.esp": "ESP Contrata · public procurement",
+  "about.case.guardrail": "Guardrail API · API security",
+  "about.portfolio": "See full portfolio",
+  "about.externalSite": "(opens the portfolio)",
 
   "footer.place": "Medellín, Colombia",
   "footer.tagline": "Custom software engineering",

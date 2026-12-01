@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/header.astro";
 import Footer from "../components/footer.astro";
 import ProductCard from "../components/product-card.astro";
+import About from "../components/about.astro";
 import { prices } from "../config";
 import { products } from "../data/products";
 import { content } from "../i18n/content";
@@ -113,6 +114,8 @@ const plans = [
         </strong>
       </div>
     </section>
+
+    <About />
 
     <!-- CTA -->
     <section class="container-page pt-16 pb-24">

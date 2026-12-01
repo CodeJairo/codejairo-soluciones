@@ -53,11 +53,20 @@ const titleId = `product-${product.id}`;
     }
   </ul>
 
-  <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-[18px]">
-    <div class="flex flex-col">
-      <span class="text-xs text-faint">{t("price.from")}</span>
-      <strong class="font-display text-xl">{price ?? t("price.quote")}</strong>
-    </div>
+  <div
+    class:list={[
+      "mt-auto flex flex-wrap items-center gap-3 border-t border-line pt-[18px]",
+      price ? "justify-between" : "justify-end",
+    ]}
+  >
+    {
+      price && (
+        <div class="flex flex-col">
+          <span class="text-xs text-faint">{t("price.from")}</span>
+          <strong class="font-display text-xl">{price}</strong>
+        </div>
+      )
+    }
     <div class="flex gap-2">
       {
         product.demoUrl && (

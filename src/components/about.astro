@@ -1,0 +1,61 @@
+---
+/**
+ * "Quién está detrás": conecta la vitrina con el portafolio (codejairo.me)
+ * y da confianza a un cliente que no conoce a Jairo.
+ */
+import { Image } from "astro:assets";
+import profile from "../assets/profile.png";
+import { site } from "../config";
+import { getLangFromUrl, localizePath, portfolioUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const caseUrl = (slug: string) => `${site.portfolioUrl}${localizePath(`/projects/${slug}`, lang)}`;
+
+const cases = [
+  { href: caseUrl("higinex"), label: t("about.case.higinex") },
+  { href: caseUrl("esp-contrata"), label: t("about.case.esp") },
+  { href: caseUrl("guardrail-api"), label: t("about.case.guardrail") },
+];
+---
+
+<section aria-labelledby="about-title" class="container-page py-16">
+  <div class="grid items-center gap-8 rounded-card border border-line bg-surface p-6 sm:p-10 md:grid-cols-[220px_1fr] md:gap-12">
+    <Image
+      src={profile}
+      alt={t("about.photoAlt")}
+      widths={[220, 440]}
+      sizes="220px"
+      class="aspect-square w-40 rounded-card object-cover object-top md:w-full"
+    />
+    <div class="flex flex-col gap-5">
+      <p class="eyebrow text-faint">{t("about.label")}</p>
+      <h2 id="about-title" class="font-display text-3xl leading-tight font-bold tracking-[-0.02em] sm:text-4xl">
+        {t("about.title")}
+      </h2>
+      <p class="max-w-[640px] text-base leading-relaxed text-soft sm:text-lg">{t("about.text")}</p>
+      <div class="flex flex-col gap-3">
+        <h3 class="text-sm text-faint">{t("about.casesLabel")}</h3>
+        <ul class="flex flex-wrap gap-2">
+          {
+            cases.map((c) => (
+              <li>
+                <a
+                  href={c.href}
+                  hreflang={lang}
+                  class="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-sm text-fg no-underline transition-colors hover:border-accent hover:text-accent"
+                >
+                  {c.label}
+                  <span class="sr-only"> {t("about.externalSite")}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <a href={portfolioUrl(lang)} hreflang={lang} class="w-fit font-semibold text-accent underline-offset-4 hover:underline">
+        {t("about.portfolio")} →
+      </a>
+    </div>
+  </div>
+</section>
