@@ -58,7 +58,7 @@ const es = {
   "price.from": "Desde",
   "price.quote": "A cotizar",
   "price.perMonth": "/ mes",
-  "card.demo": "Ver demo",
+  "card.more": "ver la solución y su demo",
   "card.quote": "Cotizar",
   "card.notify": "Avísame",
 
@@ -137,7 +137,7 @@ const en: Record<UIKey, string> = {
   "price.from": "From",
   "price.quote": "Quote",
   "price.perMonth": "/ month",
-  "card.demo": "View demo",
+  "card.more": "see the solution and its demo",
   "card.quote": "Get a quote",
   "card.notify": "Notify me",
 
